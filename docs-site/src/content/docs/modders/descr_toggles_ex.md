@@ -100,6 +100,7 @@ Each row's places are fixed by the game, not by this file, because whether a cho
 | Section | Main menu | Campaign | Battle | Multiplayer |
 |---|---|---|---|---|
 | `AERIAL_MAP` | yes | yes | no | no |
+| `AERIAL_MAP_DETAILS` | yes | yes | no | no |
 | `BATTLE_TERRAIN` | yes | yes | no | no |
 | `BATTLE_GROUND_COVER` (REX) | yes | no | yes | yes |
 | `BATTLE_WATER` | yes | yes | no | no |
@@ -117,6 +118,7 @@ Each row's places are fixed by the game, not by this file, because whether a cho
 | Section | Feature | Roles | Guide |
 |---|---|---|---|
 | `AERIAL_MAP` | Campaign map terrain. Changing it in a campaign reloads the terrain straight away. | `ground_types`, `tile_models` | [Campaign terrain](../campaign_terrain/) |
+| `AERIAL_MAP_DETAILS` | The HD campaign map, independent of the `AERIAL_MAP` art set. Changing it in a campaign reloads the terrain straight away. | none, only the settings `lines`, `terrain`, `labels`, `realm_names`, see [the HD campaign map](#the-hd-campaign-map-aerial_map_details) | [HD mountains](../campaign_terrain/#hd-mountains) |
 | `BATTLE_TERRAIN` | Battle map terrain. Applies from the next battle. | `geography`, plus the settings `tiling`, `anti_tiling`, `smooth_blend`, `normal_strength`, `far_tiling`, `far_tiling_range` | [HD terrain](../hd_terrain/) |
 | `BATTLE_GROUND_COVER` | REX only. Battle grass. Applies at once, also during a battle. | `ground_cover` | |
 | `BATTLE_WATER` | Battle water. Applies at once; the water never changes under a running battle. In multiplayer every player needs the same water configuration and file. | `water` (`none` for the classic water), `effects` | [descr_water_ex.txt](../descr_water_ex/), [water effects](../water_effects/) |
@@ -124,6 +126,39 @@ Each row's places are fixed by the game, not by this file, because whether a cho
 | `ARMY_SIZE` | Army size: `20` (20 everywhere), `20_40` (20 on the campaign, up to 40 in a large battle) or `40` (40 everywhere). | none, see [options](#options-ui-and-army_size) | |
 
 The comments at the top of the shipped `descr_toggles_ex.txt` describe every role and setting in detail.
+
+### the HD campaign map (AERIAL_MAP_DETAILS)
+
+The configurations of `AERIAL_MAP_DETAILS` name no files, only settings. A setting a configuration leaves out is off, so `classic` needs no lines at all. Both games ship:
+
+```
+section AERIAL_MAP_DETAILS
+{
+	enabled true
+	default enhanced
+
+	configuration classic
+	{
+		text			UI_TOGGLE_CLASSIC
+	}
+
+	configuration enhanced
+	{
+		lines			smooth
+		terrain			procedural
+		labels			hd
+		realm_names		on
+		text			UI_TOGGLE_ENHANCED
+	}
+}
+```
+
+| Setting | Values | What it does |
+|---|---|---|
+| `lines` | `smooth`, `classic` | `smooth`: region borders and roads drawn as smooth curves instead of following the tile grid. |
+| `terrain` | `procedural`, `classic` | `procedural`: mountains and hills drawn as relief made from the map instead of the tile models, and rivers as smooth ribbons. Its textures and shape are set in `descr_aerial_map_ex.txt`, see [HD mountains](../campaign_terrain/#hd-mountains). |
+| `labels` | `hd`, `classic` | `hd`: settlement labels as `descr_settlement_labels_ex.txt` describes them. |
+| `realm_names` | `on`, `off` | `on`: the realm names show on the normal map too, not only in the political and diplomatic map modes. |
 
 ### army size and the settlement browser (M2EX)
 

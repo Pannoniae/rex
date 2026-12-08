@@ -1,9 +1,9 @@
 ---
 title: Campaign terrain
-description: The Campaign Terrain option, PBR ground and tile models, and data-driven coastlines.
+description: The Campaign Terrain option, PBR ground and tile models, data-driven coastlines and the HD mountains.
 ---
 
-The campaign map's ground art and tile models can come in several interchangeable sets, and players pick one with the **Campaign Terrain** option in **Extended Settings**. REX ships two sets, **Classic** (the original look) and **Enhanced** (new ground art, tile model textures and PBR maps). M2EX ships Classic only for now, ready for someone to add an Enhanced set.
+The campaign map's ground art and tile models can come in several interchangeable sets, and players pick one with the **Campaign Terrain** option in **Extended Settings**. REX and M2EX both ship two sets, **Classic** (the original look) and **Enhanced** (new ground art, tile model and coastline textures, and PBR maps). Enhanced is the default in both.
 
 ## the Campaign Terrain option
 
@@ -16,7 +16,7 @@ The option works the same in REX and M2EX, isn't shown in multiplayer, and the c
 
 ## the AERIAL_MAP section
 
-The terrain sets are configurations in the `AERIAL_MAP` section of [descr_toggles_ex.txt](../descr_toggles_ex/). That page explains the file format, `enabled`, `default` and the general fallbacks. The REX file:
+The terrain sets are configurations in the `AERIAL_MAP` section of [descr_toggles_ex.txt](../descr_toggles_ex/). That page explains the file format, `enabled`, `default` and the general fallbacks. Both games ship the same section:
 
 ```
 section AERIAL_MAP
@@ -50,20 +50,17 @@ On top of the general fallbacks:
 - Any configuration other than the default borrows the default's ground art for every texture missing on disk, and for every climate its file doesn't describe. So an Enhanced set can replace just a few climates.
 - A tile models file must keep the `tile_set` and link names of the original, because the game looks models up by those names. If it can't be used, the default's file is used instead.
 
-### adding an Enhanced set to M2EX
+The HD campaign map (smooth borders and roads, HD mountains, HD labels and realm names) is a separate row, `AERIAL_MAP_DETAILS`, so any terrain set works with or without it. See [HD mountains](#hd-mountains).
 
-The M2EX file has only `classic`, and its header shows the block to add:
+### the Enhanced art
 
-```
-configuration enhanced
-{
-	ground_types	descr_aerial_map_ground_types_ex.txt
-	tile_models		descr_aerial_map_tile_models_ex.txt
-	text			UI_TOGGLE_ENHANCED
-}
-```
+| Art | Folder |
+|---|---|
+| Ground textures | `data/terrain/aerial_map/ground_types/enhanced/` |
+| Tile model textures | `data/terrain/aerial_map/tile_textures/enhanced/` |
+| Coastline | `data/terrain/aerial_map/sea/enhanced/` |
 
-The `UI_TOGGLE_ENHANCED` text already exists in every M2EX language. Set `default enhanced` to make it the default.
+Every texture comes with its `_pbr` and `_pbrn` maps.
 
 ## ground types settings
 
@@ -107,7 +104,22 @@ Each ground texture can have two PBR maps next to it, as `.dds` only. For `alpin
 - Either map can be missing: flat, matte and unoccluded ground stands in.
 - They may be smaller than the texture itself (for example 512 next to a 1024 texture), and each covers one repeat of it.
 
-REX keeps its Enhanced ground art in `data/terrain/aerial_map/ground_types/enhanced/`.
+### the snow ground type
+
+Next to the original ground types, a climate block can have an optional `snow` line. It's the snow the [HD mountains](#hd-mountains) draw above the snowline. Like every ground type line it takes a summer texture and an optional winter one:
+
+```
+snow				snow_mountain.tga		snow_thick.tga
+```
+
+A climate without a `snow` line uses its winter `mountains_high` texture all year (its summer one when it has no winter one), so existing files need no changes.
+
+The shipped files have `snow` lines for the climates whose mountains turn white in winter:
+
+| File | Climates |
+|---|---|
+| REX Classic and Enhanced | `default`, `highland`, `alpine`, `sub_arctic`: `arctic` all year |
+| M2EX Classic and Enhanced | `default`, `temperate_deciduous_forest`, `temperate_coniferous_forest`, `highland`, `alpine`: `snow_mountain`, `snow_thick` in winter. `tropical`: `temperate_mountain_small`, `snow_mountain` in winter |
 
 ## tile models settings
 
@@ -140,6 +152,81 @@ surf_texture	data\terrain\aerial_map\sea\enhanced\surf2b.tga
 beach_texture	data\terrain\aerial_map\sea\enhanced\beach_strip.tga
 ```
 
-The surf and the beach strip drawn along every coast. The defaults are `data\terrain\aerial_map\sea\surf2b.tga` and `beach_strip.tga`, and a missing file keeps the default. A `.dds` next to the named `.tga` is used first. In REX, switching Campaign Terrain in a campaign swaps them straight away.
+The surf and the beach strip drawn along every coast. The defaults are `data\terrain\aerial_map\sea\surf2b.tga` and `beach_strip.tga`, and a missing file keeps the default. A `.dds` next to the named `.tga` is used first. Switching Campaign Terrain in a campaign swaps them straight away.
 
 The coastline doesn't use PBR maps yet, so `_pbr` and `_pbrn` files next to these textures are ignored for now.
+
+## HD mountains
+
+With the HD campaign map on, the mountains and hills are drawn as relief made from the map itself, instead of the mountain and hill tile models. The relief stands as tall as the model it replaces, runs along the mountain chain, and is display only: gameplay never sees it.
+
+The HD map is the `AERIAL_MAP_DETAILS` row of [descr_toggles_ex.txt](../descr_toggles_ex/), on in its `enhanced` configuration (`terrain procedural`). Both games ship it on by default.
+
+The relief's textures and shape are set in the `mountains` section of `data/descr_aerial_map_ex.txt`.
+
+### the mountains section
+
+```
+mountains
+{
+    models              terrain/aerial_map/tile_models/mountains/
+    hd_rock             mountains_low
+    hd_peak             mountains_high
+    hd_snow             snow
+    hd_snowline         0.7    0.45
+
+    hd_height           1.4
+    hd_sharpness        2.7
+    hd_base             0.1
+    hd_ridge_frequency  0.75
+    hd_ridge_stretch    1.5
+    hd_detail           3
+
+    climate sandy_desert
+    {
+        hd_snowline   none
+    }
+
+    climate rocky_desert
+    {
+        hd_snowline   none
+    }
+}
+```
+
+- Lines written straight in the section apply to every climate.
+- A `climate <name>` block (a climate of `descr_climates.txt`) overrides them for that climate, line by line. Anything it leaves out comes from the section.
+- A `climate default` block works too and is the same as writing the lines in the section. The same goes for the `roads` and `cliffs` sections.
+- Where two climates meet, their looks and shapes blend into each other over about a tile.
+
+### textures
+
+Each layer names a ground type of the active `descr_aerial_map_ground_types` file, not a texture. It takes that climate's texture for that ground type, its winter one in winter, at the ground's own tiling. So the mountains follow the Campaign Terrain option: Classic and Enhanced each bring their own art. A `.dds` next to the texture is used as on the ground, but the layers don't use the `_pbr` and `_pbrn` maps yet.
+
+| Setting | Default | What it's drawn on |
+|---|---|---|
+| `hd_rock` | `mountains_low` | Going up the mountain and on steep faces. |
+| `hd_peak` | `mountains_high` | The upper part of the mountain, from about 40% of the tallest mountain's height. |
+| `hd_snow` | `snow` | Above the snowline. See [the snow ground type](#the-snow-ground-type). |
+| `hd_snowline` | `0.7 0.45` | Where the snow starts, as a fraction of the map's tallest mountain: summer, then an optional winter value. Above 1 means never. `none` = no snow at all. |
+
+Any ground type works, for example `hd_rock hills`. An unknown ground type is skipped with a note in the log.
+
+`hd_snow_line` was renamed `hd_peak` and now takes a ground type. An old `hd_snow_line` line is skipped with a note in the log.
+
+### shape
+
+| Setting | Range | Built-in | What it does |
+|---|---|---|---|
+| `hd_height` | 0-10 | 1.0 | The height, times the height of the mountain models. Hills keep their own height. |
+| `hd_sharpness` | 0.25-8 | 1.0 | Above 1: narrower, pointier peaks with wider valleys between them. Below 1: rounder. |
+| `hd_base` | 0-1 | 0.3 | How much of the height all of a range keeps, the valleys included. 0 = valleys down to the ground. |
+| `hd_ridge_frequency` | 0.05-4 | 0.55 | Ridges per tile. Higher = more, smaller peaks. |
+| `hd_ridge_stretch` | 0-8 | 1.5 | How much longer than wide a ridge gets along a range. 0 = round peaks, higher = long ridges following the range. |
+| `hd_detail` | 1-5 | 3 | Noise layers, each twice as fine. More = rougher ridges. Above 3 the finest layer is smaller than the terrain mesh can show. |
+
+The built-in values are the shape the HD mountains had before these settings existed. Both games ship spikier mountains: `hd_height 1.4`, `hd_sharpness 2.7`, `hd_base 0.1` and `hd_ridge_frequency 0.75`. A value outside its range is skipped with a note in the log.
+
+### trying out changes
+
+The `reload_campaign_terrain` console command, or switching the Campaign Terrain option in a campaign, reads `descr_aerial_map_ex.txt` again and rebuilds the mountains, so you can tune them without restarting.
