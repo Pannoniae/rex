@@ -49,7 +49,7 @@ File paths are relative to the `data` folder, and a mod's `data` folder is check
 
 ## options (UI and ARMY_SIZE)
 
-`UI` and `ARMY_SIZE` are choice-only sections: they name no data files, the player's choice is saved in the preferences, and the game acts on the chosen name. They list `option` blocks instead of configurations:
+`UI`, `ARMY_SIZE` and `CAMPAIGN_LAND_BRIDGES` are choice-only sections: they name no data files, the player's choice is saved in the preferences, and the game acts on the chosen name. They list `option` blocks instead of configurations:
 
 ```
 section ARMY_SIZE
@@ -83,6 +83,7 @@ section ARMY_SIZE
 |---|---|
 | `UI` | `classic`, `hd` |
 | `ARMY_SIZE` | `20`, `20_40`, `40` |
+| `CAMPAIGN_LAND_BRIDGES` | `classic`, `off`, `enhanced` |
 
 ## fallbacks
 
@@ -106,6 +107,7 @@ Each row's places are fixed by the game, not by this file, because whether a cho
 | `BATTLE_WATER` | yes | yes | no | no |
 | `UI` | yes | yes | yes | yes |
 | `ARMY_SIZE` | yes | no | no | no |
+| `CAMPAIGN_LAND_BRIDGES` | no | yes | no | yes |
 
 - **Main menu** is **Options** > **Extended Settings** on the main menu; **Campaign** and **Battle** are **Extended Settings** in the in-game options menu.
 - In a multiplayer game only the rows marked **Multiplayer** show. Multiplayer games pick their army size on the host page instead.
@@ -124,6 +126,7 @@ Each row's places are fixed by the game, not by this file, because whether a cho
 | `BATTLE_WATER` | Battle water. Applies at once; the water never changes under a running battle. In multiplayer every player needs the same water configuration and file. | `water` (`none` for the classic water), `effects` | [descr_water_ex.txt](../descr_water_ex/), [water effects](../water_effects/) |
 | `UI` | Interface style, classic or HD. Applies at once. | none, see [options](#options-ui-and-army_size) | |
 | `ARMY_SIZE` | Army size: `20` (20 everywhere), `20_40` (20 on the campaign, up to 40 in a large battle) or `40` (40 everywhere). | none, see [options](#options-ui-and-army_size) | |
+| `CAMPAIGN_LAND_BRIDGES` | How the campaign map shows its land bridges: `classic` (green arrows), `off` or `enhanced` (a dotted line, piers and boats). `enhanced` is only offered when `descr_aerial_map_ex.txt` has a `landbridges` section. Without `enable_file_toggles`, or without this section, it's locked on `classic`. Purely visual, applies at once. | none, see [options](#options-ui-and-army_size) | [map_features.tga](../campaign/map_features/#how-they-look) |
 
 The comments at the top of the shipped `descr_toggles_ex.txt` describe every role and setting in detail.
 

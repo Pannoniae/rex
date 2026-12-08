@@ -75,6 +75,19 @@ export default defineConfig({
               slug: "modders/custom_battle_categories",
             },
             {
+              label: "Campaign",
+              items: [
+                {
+                  label: "map_features.tga",
+                  slug: "modders/campaign/map_features",
+                },
+                {
+                  label: "descr_strat.txt",
+                  slug: "modders/campaign/descr_strat",
+                },
+              ],
+            },
+            {
               label: "Scripting",
               items: [
                 {
