@@ -41,7 +41,7 @@ section <SECTION_NAME>
 | `enabled true` / `false` | `true`: players choose any configuration. `false`: the dropdown shows the default greyed out, and the default is always used. Handy for a mod that wants to force its own files. |
 | `default <name>` | The configuration used until a player picks another one, and the one other configurations fall back to. An unknown name uses `classic`. |
 | `configuration <name>` | A unique name (not case sensitive). The player's choice is saved by this name, so renaming a configuration resets players to the default. |
-| `<role> <filename>` | One line per data file the configuration replaces. Which roles exist depends on the section, see [sections](#sections). |
+| `<role> <filename>` | One line per data file the configuration replaces. Which roles exist depends on the section, see [sections](#sections). The `AERIAL_MAP` `radar` role takes a second file name for winter. |
 | `<setting> <value>` | A setting of the configuration, for sections that have them (`BATTLE_TERRAIN`). A setting it leaves out takes its classic value; settings are not taken from the default configuration. |
 | `text <KEY>` | The `menu_english.txt` key shown in the dropdown. The configuration's name is shown when it's missing. |
 
@@ -119,7 +119,7 @@ Each row's places are fixed by the game, not by this file, because whether a cho
 
 | Section | Feature | Roles | Guide |
 |---|---|---|---|
-| `AERIAL_MAP` | Campaign map terrain. Changing it in a campaign reloads the terrain straight away. | `ground_types`, `tile_models` | [Campaign terrain](../campaign_terrain/) |
+| `AERIAL_MAP` | Campaign map terrain. Changing it in a campaign reloads the terrain straight away. | `ground_types`, `tile_models`, `radar` | [Campaign terrain](../campaign_terrain/) |
 | `AERIAL_MAP_DETAILS` | The HD campaign map, independent of the `AERIAL_MAP` art set. Changing it in a campaign reloads the terrain straight away. | none, only the settings `lines`, `terrain`, `labels`, `realm_names`, see [the HD campaign map](#the-hd-campaign-map-aerial_map_details) | [HD mountains](../campaign_terrain/#hd-mountains) |
 | `BATTLE_TERRAIN` | Battle map terrain. Applies from the next battle. | `geography`, plus the settings `tiling`, `anti_tiling`, `smooth_blend`, `normal_strength`, `far_tiling`, `far_tiling_range` | [HD terrain](../hd_terrain/) |
 | `BATTLE_GROUND_COVER` | REX only. Battle grass. Applies at once, also during a battle. | `ground_cover` | |

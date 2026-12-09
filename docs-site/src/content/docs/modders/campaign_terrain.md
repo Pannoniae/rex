@@ -16,7 +16,7 @@ The option works the same in REX and M2EX, isn't shown in multiplayer, and the c
 
 ## the AERIAL_MAP section
 
-The terrain sets are configurations in the `AERIAL_MAP` section of [descr_toggles_ex.txt](../descr_toggles_ex/). That page explains the file format, `enabled`, `default` and the general fallbacks. Both games ship the same section:
+The terrain sets are configurations in the `AERIAL_MAP` section of [descr_toggles_ex.txt](../descr_toggles_ex/). That page explains the file format, `enabled`, `default` and the general fallbacks. M2EX ships this section (REX's is the same, except that its `classic` radar line is `radar radar_map2.tga map_radar2.tga`):
 
 ```
 section AERIAL_MAP
@@ -28,6 +28,7 @@ section AERIAL_MAP
 	{
 		ground_types	descr_aerial_map_ground_types.txt
 		tile_models		descr_aerial_map_tile_models.txt
+		radar			radar_map2.tga radar_map2_winter.tga
 		text			UI_TOGGLE_CLASSIC
 	}
 
@@ -35,6 +36,7 @@ section AERIAL_MAP
 	{
 		ground_types	descr_aerial_map_ground_types_ex.txt
 		tile_models		descr_aerial_map_tile_models_ex.txt
+		radar			radar_map_enhanced.tga radar_map_enhanced_winter.tga
 		text			UI_TOGGLE_ENHANCED
 	}
 }
@@ -44,6 +46,7 @@ section AERIAL_MAP
 |---|---|---|
 | `ground_types` | A `descr_aerial_map_ground_types`-style file: the ground art. | `descr_aerial_map_ground_types.txt` |
 | `tile_models` | A `descr_aerial_map_tile_models`-style file: mountains, cliffs, rivers and other tile models, plus the coastline textures. | `descr_aerial_map_tile_models.txt` |
+| `radar` | The campaign radar's picture, and optionally a second one for winter. See [the radar picture](#the-radar-picture). | `radar_map2.tga` |
 
 On top of the general fallbacks:
 
@@ -61,6 +64,28 @@ The HD campaign map (smooth borders and roads, HD mountains, HD labels and realm
 | Coastline | `data/terrain/aerial_map/sea/enhanced/` |
 
 Every texture comes with its `_pbr` and `_pbrn` maps.
+
+### the radar picture
+
+The `radar` line picks the picture behind the campaign radar (the minimap), per terrain set:
+
+```
+radar			radar_map2.tga radar_map2_winter.tga
+```
+
+- The names are file names in the campaign's own map folder (`data/world/maps/campaign/<campaign>/`), not data paths, so every campaign ships its own pictures.
+- The second name is optional: it's shown in winter. Without it, or when the campaign lacks that file, winter shows the first picture. The radar switches as the season changes.
+- A `.dds` of the same name is used before the file named, so `radar_map2.tga` loads `radar_map2.dds` when there is one. Any size works, also sizes that aren't a multiple of 4.
+- A picture only counts when it comes from the mod that holds the campaign (its `descr_strat.txt`) or a higher one. A mod's own campaign never shows the pictures of a vanilla campaign with the same folder name.
+- A campaign without the named picture shows its `radar_map2.tga` (see the log).
+- A configuration without a `radar` line uses the default configuration's pictures.
+
+The [generate_radar](../../game-mechanics/console_commands/#generate_radar) console command draws a radar picture from the campaign map as it looks with the current terrain settings, in the current season.
+
+| Game | Campaigns with Enhanced radar pictures (summer and winter) |
+|---|---|
+| REX | `imperial_campaign`, BI's `barbarian_invasion`, Alexander's `Alexander` |
+| M2EX | `imperial_campaign`, and the four Kingdoms campaigns |
 
 ## ground types settings
 

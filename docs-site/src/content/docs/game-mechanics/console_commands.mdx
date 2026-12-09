@@ -273,6 +273,29 @@ Writes the current region and settlement names, including in-game renames, to `<
 
 <div data-games="rex m2ex">
 
+### generate_radar
+
+**REX/M2EX** · campaign
+
+```
+generate_radar [name] [factor | width height]
+```
+
+Draws the campaign radar's picture from the whole campaign map as it looks now: terrain, sea, rivers, mountains and trees, with the current terrain settings. Settlements, farmland, roads, characters, borders, sea routes, labels and fog of war are left out.
+
+The picture is written to the campaign's map folder (in the mod that holds the campaign) as a BC3 (DXT5) `.dds` without mipmaps, with the current season in its name:
+
+- Without a name it's named after the radar picture in use, like `radar_map2_generated_summer_01.dds`, numbered so nothing is overwritten.
+- With a name, like `generate_radar my_radar`, it's `my_radar_summer.dds`. A file of that name is overwritten.
+
+The default size is 2 pixels per map tile, the size of `radar_map2.tga`. One number multiplies that (`generate_radar 4` is 4 times as wide and high); two numbers set the width and height in pixels.
+
+To use the picture, rename it to the name the `radar` line in `descr_toggles_ex.txt` gives, see [the radar picture](../../modders/campaign_terrain/#the-radar-picture).
+
+</div>
+
+<div data-games="rex m2ex">
+
 ### give_settlement
 
 **REX/M2EX** · campaign
