@@ -1,9 +1,9 @@
 ---
 title: descr_strat.txt
-description: The REX and M2EX additions to a campaign's descr_strat.txt header, such as land bridges and cost multipliers.
+description: The REX and M2EX additions to a campaign's descr_strat.txt, such as land bridges, cost multipliers and per-campaign senate setups.
 ---
 
-`descr_strat.txt` sits in the campaign's folder (`data/world/maps/campaign/<campaign>/`) and sets the campaign up: its factions, dates, settlements and characters. This page covers the lines REX and M2EX add to its header, the part before the landmarks and the factions.
+`descr_strat.txt` sits in the campaign's folder (`data/world/maps/campaign/<campaign>/`) and sets the campaign up: its factions, dates, settlements and characters. This page covers the lines REX and M2EX add to its header, the part before the landmarks and the factions, and the [superfaction setup](#superfaction-setup) section REX adds at the end.
 
 The header lines are read in a fixed order, so put each new line where it's shown here. A REX header with everything:
 
@@ -62,3 +62,55 @@ pirate_spawn_value 28
 - Scaled prices are rounded to the nearest whole amount.
 - Put them right after `end_date` in REX, and right after `timescale` in M2EX (after `turns_per_year` and `seasons` when the campaign uses them).
 - The values are saved with the campaign, and the `set` console command changes them during one, see [console commands](../../../game-mechanics/console_commands/#set).
+
+## superfaction setup
+
+**REX only.** Every superfaction runs its own senate, set up in [descr_senate_ex.txt](../descr_senate_ex/). A `superfaction_setup` block per superfaction changes some of its senate's options for this campaign only, and can give factions their own first missions. The section goes at the end of the file, after the regions:
+
+```
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; >>>> start of superfaction setup section <<<<
+
+superfaction_setup greek_cities
+{
+	capital_settlement				Sparta
+	superfaction_mode				active
+	superfaction_in_senate			yes
+	senate_outlives_superfaction	yes
+	superfaction_can_attack_members	yes
+	default_hostile					slave romans_senate romans_julii romans_brutii romans_scipii
+
+	mission_queue macedon
+	{
+		major_reward		10	Take_City	Apollonia
+		senate_gratitude	10	Take_City	Athens
+	}
+}
+```
+
+Every line is optional, and overrides that senate's value in `descr_senate_ex.txt`. Leave a line out to keep the senate's own value.
+
+| Line | What it does |
+|---|---|
+| `capital_settlement <settlement>` | The city its factions must hold to win the 'imperator' victory. |
+| `superfaction_mode passive\|active` | `active`: the superfaction also plays as a normal faction. |
+| `superfaction_in_senate yes\|no` | The superfaction sits in its own senate like its factions. |
+| `senate_outlives_superfaction yes\|no` | The senate carries on after its superfaction falls. |
+| `superfaction_can_attack_members yes\|no` | An active or player-run superfaction may go to war with (outlaw) its senate's factions. |
+| `default_hostile <faction> ...` | The senate's standing targets. Repeat the line to add more. |
+| `mission_queue <faction> { }` | The faction's own missions, issued one at a time whenever it has none running. |
+
+A `mission_queue` line is `<reward or penalty> <turns> <mission> [target]`. A faction with a queue doesn't get the classic turn-one mission (Segesta etc.). Missions that can be queued:
+
+| Mission | Target |
+|---|---|
+| `Help_Player`, `Demand_Suicide` | none |
+| `Take_City`, `Enslave_City`, `Exterminate_City`, `Annex_City`, `Blockade_Port` | a settlement |
+| `Assassinate` | a character |
+| `Exact_Tribute`, `Subjugate`, `Get_Map_Info`, `Make_Trade_Agreement`, `Declare_War`, `Cease_Hostilities`, `Break_Alliance`, `Broker_Peace`, `Appease`, `Attack_Outlaw_Faction` | a faction |
+
+The rewards and penalties are listed on the [descr_senate_ex.txt](../descr_senate_ex/#unit-rewards-and-reward-pools) page.
+
+- The imperial campaign ships with a `romans_senate` block at the original game's values.
+- The braces are optional: without them the setup ends at the first line it doesn't know.
+- The [Hellenic League example mod](../../../example_mods/hellenic_league.zip) has a block for each of its two senates.

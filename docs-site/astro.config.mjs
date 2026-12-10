@@ -85,6 +85,10 @@ export default defineConfig({
                   label: "descr_strat.txt",
                   slug: "modders/campaign/descr_strat",
                 },
+                {
+                  label: "Senates (descr_senate_ex.txt)",
+                  slug: "modders/campaign/descr_senate_ex",
+                },
               ],
             },
             {
