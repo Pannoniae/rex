@@ -1,7 +1,8 @@
 // @ts-check
 import { defineConfig } from "astro/config";
 import starlight from "@astrojs/starlight";
-import remarkTitleCase from "./src/plugins/remark-title-case.mjs";
+import { satteri } from "@astrojs/markdown-satteri";
+import { titleCaseHeadings } from "./src/plugins/title-case-headings.mjs";
 
 const isGitHubPages = process.env.GITHUB_ACTIONS === "true";
 const base = isGitHubPages ? "/rex" : undefined;
@@ -17,7 +18,7 @@ export default defineConfig({
   base,
   // headings follow English title case (src/utils/title-case.mjs)
   markdown: {
-    remarkPlugins: [remarkTitleCase],
+    processor: satteri({ mdastPlugins: [titleCaseHeadings] }),
   },
   integrations: [
     starlight({

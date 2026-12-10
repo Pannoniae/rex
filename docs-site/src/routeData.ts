@@ -1,6 +1,6 @@
 // Title-cases what Starlight builds outside the page body: the page title (and the <title> /
 // og:title tags), the sidebar labels and the previous / next links. Headings inside pages are
-// done by src/plugins/remark-title-case.mjs, and "On this page" follows them.
+// done by src/plugins/title-case-headings.mjs, and "On this page" follows them.
 import { defineRouteMiddleware, type StarlightRouteData } from "@astrojs/starlight/route-data";
 import { titleCase } from "./utils/title-case.mjs";
 

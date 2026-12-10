@@ -9,7 +9,7 @@ export const collections = {
 		schema: docsSchema({
 			extend: z.object({
 				// false: keep this page's headings as written instead of title-casing them
-				// (src/plugins/remark-title-case.mjs), e.g. for headings that are command names
+				// (src/plugins/title-case-headings.mjs), e.g. for headings that are command names
 				titleCaseHeadings: z.boolean().optional(),
 			}),
 		}),
