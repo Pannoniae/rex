@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from "astro/config";
 import starlight from "@astrojs/starlight";
+import remarkTitleCase from "./src/plugins/remark-title-case.mjs";
 
 const isGitHubPages = process.env.GITHUB_ACTIONS === "true";
 const base = isGitHubPages ? "/rex" : undefined;
@@ -14,10 +15,16 @@ const publicAsset = (pathname) => `${base ?? ""}${pathname}`;
 export default defineConfig({
   site,
   base,
+  // headings follow English title case (src/utils/title-case.mjs)
+  markdown: {
+    remarkPlugins: [remarkTitleCase],
+  },
   integrations: [
     starlight({
       title: "REX & M2EX Documentation",
       favicon: "/m2exrexicon.png",
+      // page titles, sidebar labels and prev/next links follow it too
+      routeMiddleware: "./src/routeData.ts",
       social: [
         {
           icon: "github",
