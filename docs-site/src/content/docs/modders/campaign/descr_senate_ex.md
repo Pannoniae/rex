@@ -9,11 +9,11 @@ REX ships a fully commented `descr_senate_ex.txt` with the original game's senat
 
 ## example mod
 
-**[Download the Hellenic League example mod](../../../example_mods/hellenic_league.zip)** (64 KB).
+**[Download the Hellenic League example mod](../../../example_mods/hellenic_league.zip)** (64 KB), and see [Enhanced senate](../../../example-mods/enhanced_senate/) for what's in it.
 
 It adds a second senate to the imperial campaign: the Greek cities lead the Hellenic League, a council over Macedon, the Seleucids and Thrace, next to the Roman senate. It uses most of what this page describes: an active and playable superfaction, the League's own offices (Tamias, Strategos, Nauarchos ...) with their own traits, its own rules, rewards and wording, and [superfaction_setup](../descr_strat/#superfaction-setup) blocks in `descr_strat.txt`.
 
-Extract it into your Rome folder, so you get `Rome - Total War\hellenic_league\data\...`, and run it with `REX.exe -mod:hellenic_league` (see [Running Mods](../../../gettingstarted/running-mods/)). Then start an imperial campaign as Greek Cities, Macedon, the Seleucids or Thrace.
+Extract it into your Rome folder, so you get `Rome - Total War\hellenic_league\data\...`, and run it with `REX.exe -mod:hellenic_league` (see [Running Mods](../../../gettingstarted/running-mods/)). Then start an imperial campaign as Greek Cities, Macedon or the Seleucids.
 
 ## several senates
 

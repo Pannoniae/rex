@@ -113,4 +113,4 @@ The rewards and penalties are listed on the [descr_senate_ex.txt](../descr_senat
 
 - The imperial campaign ships with a `romans_senate` block at the original game's values.
 - The braces are optional: without them the setup ends at the first line it doesn't know.
-- The [Hellenic League example mod](../../../example_mods/hellenic_league.zip) has a block for each of its two senates.
+- The [Hellenic League example mod](../../../example-mods/enhanced_senate/) has a block for each of its two senates.

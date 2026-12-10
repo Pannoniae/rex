@@ -102,6 +102,12 @@ export default defineConfig({
             },
           ],
         },
+        {
+          label: "Example Mods",
+          items: [
+            { label: "Enhanced senate", slug: "example-mods/enhanced_senate" },
+          ],
+        },
       ],
     }),
   ],
