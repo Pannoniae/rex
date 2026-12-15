@@ -53,7 +53,7 @@ Use the skeletons the model was fitted to. Leave out `texture_attachments`: ever
 
 ## things to know
 
-- REX models are often much heavier than M2's: about 20 000 vertices for a near LOD, where a vanilla M2 soldier has about 5 000.
+- The script doesn't simplify a model: its vertex count carries over as it is, so a heavy model stays as costly to draw in M2EX.
 - A model of more than 65 535 vertices is split, but M2EX draws only the first part of a soldier; the script warns when that happens.
 - The REX skeletons and animations stay in REX: the soldier moves with the M2 skeletons the `.mesh` is fitted to.
 
