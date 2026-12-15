@@ -204,7 +204,7 @@ Without variation (the **Soldier Variety** option set to a `no_variation` config
 ```
 predefined_combinations
 {
-  german_assault_1
+  veteran_1
   {
     default    face_05.tga, hair 12, beard 10, colour blonde, aged_colour grey
     caucasian  face 3,      hair 11, beard -1, colour dark_brown
@@ -324,7 +324,7 @@ skeleton            fs_spearman
 indiv_range         40
 female
 aged                0.25
-ethnic_combination  german_assault_1
+ethnic_combination  veteran_1
 ```
 
 | Line | What it does | Default |
@@ -342,12 +342,12 @@ In M2EX these lines go anywhere in the model's entry. They are read from `descr_
 Instead of `model_flexi` lines, an entry can name its models with `model` lines: one set of LODs per line, and an ethnicity can have a set of its own. An entry has `model` lines or `model_flexi` lines, never both.
 
 ```
-type             ww2_german_assault_var1
-skeleton         ww2_german_assault_var1, ww2_german_assault_var1_pistol
+type             my_soldier
+skeleton         fs_swordsman
 indiv_range      40
-texture          germans, data/models_unit/germans/textures/german_assault_var1.tga
-model            Default,    data/models_unit/germans/german_assault_var1_caucasian
-model            eastasian,  data/models_unit/germans/german_assault_var1_eastasian, 15, 30, 40, max
+texture          germans, data/models_unit/my_soldier/textures/my_soldier.tga
+model            Default,    data/models_unit/my_soldier/my_soldier_caucasian
+model            eastasian,  data/models_unit/my_soldier/my_soldier_eastasian, 15, 30, 40, max
 model_sprite     60.0, data/sprites/carthaginian_medium_infantry_sprite.spr
 ```
 
@@ -376,16 +376,16 @@ Every entry with `model` lines needs a Default one. Without it, or when a file o
 In M2EX a `model` line names a set of `.mesh` files instead of the `mesh` lines, one line for all the LODs:
 
 ```
-type                ww2_german_assault_var1
+type                my_soldier
 skeleton            MTW2_Fast_Musket, MTW2_Non_Shield_Fast
 skeleton_attachment_primary   MTW2_Musket_Primary
 skeleton_attachment_secondary MTW2_Sword_Primary
 male
 aged                0.00
-ethnic_combination  german_assault_1
-model               Default, models_unit/germans/german_assault_var1_caucasian, 11, 30, 50, 80
-model               african, models_unit/germans/german_assault_var1_african,   11, 30, 50, 80
-texture             all, models_unit/germans/textures/german_assault_var1.texture, models_unit/germans/textures/german_assault_var1_pbrn.texture
+ethnic_combination  veteran_1
+model               Default, models_unit/my_soldier/my_soldier_caucasian, 11, 30, 50, 80
+model               african, models_unit/my_soldier/my_soldier_african,   11, 30, 50, 80
+texture             all, models_unit/my_soldier/textures/my_soldier.texture, models_unit/my_soldier/textures/my_soldier_pbrn.texture
 ```
 
 The line reads as in REX, with these differences:

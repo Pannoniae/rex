@@ -12,17 +12,17 @@ Battle models (`descr_model_battle.txt`) and campaign map models (`descr_model_s
 
 ## found next to the texture
 
-Without anything else, the game looks for them next to each texture: for `german_assault_var1.tga` it tries `german_assault_var1_pbr.tga` and, when that exists, `german_assault_var1_pbrn.tga`. Every texture costs these look-ups, and the maps must sit beside it with these names.
+Without anything else, the game looks for them next to each texture: for `my_soldier.tga` it tries `my_soldier_pbr.tga` and, when that exists, `my_soldier_pbrn.tga`. Every texture costs these look-ups, and the maps must sit beside it with these names.
 
 ## pbr_texture lines
 
 A `pbr_texture` line names the map instead, so the game doesn't look for it:
 
 ```
-type                ww2_german_assault_var1
+type                my_soldier
 ...
-pbr_texture         data/models_unit/germans/textures/german_assault_var1_pbr.tga
-texture             germans, data/models_unit/germans/textures/german_assault_var1.tga
+pbr_texture         data/models_unit/my_soldier/textures/my_soldier_pbr.tga
+texture             germans, data/models_unit/my_soldier/textures/my_soldier.tga
 ```
 
 `pbr_texture [<faction>,] <path>`:
