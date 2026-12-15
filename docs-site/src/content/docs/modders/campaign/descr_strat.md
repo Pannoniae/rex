@@ -1,9 +1,9 @@
 ---
 title: descr_strat.txt
-description: The REX and M2EX additions to a campaign's descr_strat.txt, such as land bridges, cost multipliers and per-campaign senate setups.
+description: The REX and M2EX additions to a campaign's descr_strat.txt, such as land bridges, cost multipliers, character looks and per-campaign senate setups.
 ---
 
-`descr_strat.txt` sits in the campaign's folder (`data/world/maps/campaign/<campaign>/`) and sets the campaign up: its factions, dates, settlements and characters. This page covers the lines REX and M2EX add to its header, the part before the landmarks and the factions, and the [superfaction setup](#superfaction-setup) section REX adds at the end.
+`descr_strat.txt` sits in the campaign's folder (`data/world/maps/campaign/<campaign>/`) and sets the campaign up: its factions, dates, settlements and characters. This page covers the lines REX and M2EX add to its header, the part before the landmarks and the factions, the [character looks](#character-looks) line, and the [superfaction setup](#superfaction-setup) section REX adds at the end.
 
 The header lines are read in a fixed order, so put each new line where it's shown here. A REX header with everything:
 
@@ -62,6 +62,23 @@ pirate_spawn_value 28
 - Scaled prices are rounded to the nearest whole amount.
 - Put them right after `end_date` in REX, and right after `timescale` in M2EX (after `turns_per_year` and `seasons` when the campaign uses them).
 - The values are saved with the campaign, and the `set` console command changes them during one, see [console commands](../../../game-mechanics/console_commands/#set).
+
+## character looks
+
+**REX and M2EX.** When a faction has [ethnicities](../../descr_ethnicities_ex/), its characters on the campaign map get a face, hair, beard and colour of their own. A character can be given a fixed look instead, to match his portrait, with an `ethnic_combination` line among his `traits` and `ancillaries` lines:
+
+```
+character	Flavius Julius, named character, male, leader, age 47, , x 89, y 87
+ethnic_combination  julius_flavius
+traits GoodCommander 2
+```
+
+- The name is a [predefined combination](../../descr_ethnicities_ex/#predefined_combinations) of `descr_ethnicities_ex.txt`. He wears its line for his ethnicity, else its `default` line, whatever the Soldier Variety option. What the combination leaves out comes from his own look.
+- His ethnicity still comes from his faction's [`ethnicity` line](../../descr_ethnicities_ex/#factions-descr_sm_factionstxt). Without that line the faction has no ethnicities and the line does nothing.
+- An unknown name is an error and the line is ignored.
+- The look is kept in save games.
+
+See [campaign map characters](../../descr_ethnicities_ex/#campaign-map-characters-descr_model_strattxt) for how the rest of the characters look.
 
 ## superfaction setup
 
