@@ -25,7 +25,9 @@ Every file-based section must have a configuration named `classic`, normally the
 section <SECTION_NAME>
 {
   enabled <true|false>
+  visible <true|false>
   default <name>
+  display <dropdown|trackbar>
 
   configuration <name>
   {
@@ -39,7 +41,9 @@ section <SECTION_NAME>
 | Line | What it does |
 |---|---|
 | `enabled true` / `false` | `true`: players choose any configuration. `false`: the dropdown shows the default greyed out, and the default is always used. Handy for a mod that wants to force its own files. |
+| `visible true` / `false` | Optional, `true` when left out. `false`: the row doesn't show at all, in any menu, and the rows below move up. The default is always used. |
 | `default <name>` | The configuration used until a player picks another one, and the one other configurations fall back to. An unknown name uses `classic`. |
+| `display dropdown` / `trackbar` | Optional, `dropdown` when left out. `trackbar` shows a slider instead, with one step per configuration in the file's order, and the configuration it's on: in its label on the main menu ("Soldier Variety: Medium"), above the slider in the in-game menus. In M2EX the main-menu slider takes effect with **Apply**, like the other options there. |
 | `configuration <name>` | A unique name (not case sensitive). The player's choice is saved by this name, so renaming a configuration resets players to the default. |
 | `<role> <filename>` | One line per data file the configuration replaces. Which roles exist depends on the section, see [sections](#sections). The `AERIAL_MAP` `radar` role takes a second file name for winter. |
 | `<setting> <value>` | A setting of the configuration, for sections that have them (`BATTLE_TERRAIN`). A setting it leaves out takes its classic value; settings are not taken from the default configuration. |
@@ -75,7 +79,7 @@ section ARMY_SIZE
 ```
 
 - The option names are fixed by the game. A mod can't add, rename or remove them; it can only change their `text`, the `default` and `enabled`.
-- Every option of the section must be listed, in any order (the dropdown keeps the game's order). A missing option is logged and stops the game with an error naming it.
+- Every option of the section must be listed. UI and CAMPAIGN_SEA show them in the file's order; ARMY_SIZE and CAMPAIGN_LAND_BRIDGES in the game's order, because the game reads them by position. A missing option is logged and stops the game with an error naming it.
 - An unknown option name, or a line other than `text`, is skipped with a note in the log.
 - `text` is optional; without it the game's own text is used.
 
@@ -104,6 +108,7 @@ Each row's places are fixed by the game, not by this file, because whether a cho
 | `AERIAL_MAP_DETAILS` | yes | yes | no | no |
 | `BATTLE_TERRAIN` | yes | yes | no | no |
 | `BATTLE_GROUND_COVER` (REX) | yes | no | yes | yes |
+| `ETHNICITY_VARIATION` | yes | yes | yes | yes |
 | `BATTLE_WATER` | yes | yes | no | no |
 | `UI` | yes | yes | yes | yes |
 | `ARMY_SIZE` | yes | no | no | no |
@@ -111,7 +116,7 @@ Each row's places are fixed by the game, not by this file, because whether a cho
 
 - **Main menu** is **Options** > **Extended Settings** on the main menu; **Campaign** and **Battle** are **Extended Settings** in the in-game options menu.
 - In a multiplayer game only the rows marked **Multiplayer** show. Multiplayer games pick their army size on the host page instead.
-- Rows that don't show leave no gap: the rows below move up.
+- Rows that don't show leave no gap: the rows below move up. A section with `visible false` never shows a row.
 - A row the mod has locked (`enabled false`, or `enable_file_toggles` off) shows its value greyed out, with a tooltip saying why.
 - When every row of a menu is locked, the **Extended Settings** button that opens it is greyed out too, with a tooltip saying the mod hasn't enabled any extended options.
 
@@ -123,12 +128,73 @@ Each row's places are fixed by the game, not by this file, because whether a cho
 | `AERIAL_MAP_DETAILS` | The HD campaign map, independent of the `AERIAL_MAP` art set. Changing it in a campaign reloads the terrain straight away. | none, only the settings `lines`, `terrain`, `labels`, `realm_names`, see [the HD campaign map](#the-hd-campaign-map-aerial_map_details) | [HD mountains](../campaign_terrain/#hd-mountains) |
 | `BATTLE_TERRAIN` | Battle map terrain. Applies from the next battle. | `geography`, plus the settings `tiling`, `anti_tiling`, `smooth_blend`, `normal_strength`, `far_tiling`, `far_tiling_range` | [HD terrain](../hd_terrain/) |
 | `BATTLE_GROUND_COVER` | REX only. Battle grass. Applies at once, also during a battle. | `ground_cover` | |
+| `ETHNICITY_VARIATION` | How many different faces, bodies and torsos soldiers of units with ethnicities wear. Applies from the next battle. Its first configuration is the classic one: no configuration needs the name `classic`. Without this section there is no variation (every soldier of a model the same look). | none, only the setting `textures`, see [soldier variety](#soldier-variety-ethnicity_variation) | [descr_ethnicities_ex.txt](../descr_ethnicities_ex/) |
 | `BATTLE_WATER` | Battle water. Applies at once; the water never changes under a running battle. In multiplayer every player needs the same water configuration and file. | `water` (`none` for the classic water), `effects` | [descr_water_ex.txt](../descr_water_ex/), [water effects](../water_effects/) |
 | `UI` | Interface style, classic or HD. Applies at once. | none, see [options](#options-ui-and-army_size) | |
 | `ARMY_SIZE` | Army size: `20` (20 everywhere), `20_40` (20 on the campaign, up to 40 in a large battle) or `40` (40 everywhere). | none, see [options](#options-ui-and-army_size) | |
 | `CAMPAIGN_LAND_BRIDGES` | How the campaign map shows its land bridges: `classic` (green arrows), `off` or `enhanced` (a dotted line, piers and boats). `enhanced` is only offered when `descr_aerial_map_ex.txt` has a `landbridges` section. Without `enable_file_toggles`, or without this section, it's locked on `classic`. Purely visual, applies at once. | none, see [options](#options-ui-and-army_size) | [map_features.tga](../campaign/map_features/#how-they-look) |
 
 The comments at the top of the shipped `descr_toggles_ex.txt` describe every role and setting in detail.
+
+### soldier variety (ETHNICITY_VARIATION)
+
+The configurations of `ETHNICITY_VARIATION` name no files, only how many face, body and torso textures of each skin folder load for a battle, `textures`:
+
+| Value | What it does |
+|---|---|
+| `1` to `64` | The first that many textures by number (`face_00`, `face_01`, ...) of each folder; young and old folders count apart. |
+| `unlimited` (or `-1`) | Every texture. |
+| `no_variation` (or `0`) | No variation: every soldier of a unit type and model wears the same look per ethnicity, its [predefined combination](../descr_ethnicities_ex/#predefined_combinations), else one picked at random. Only those textures load. |
+
+Without this section, or a configuration without a `textures` line, there is no variation. Fewer textures use less video memory and need fewer draws. Hair, beard and moustache styles are not limited.
+
+The first configuration is the classic one, used while `enable_file_toggles` is off. For example:
+
+```
+section ETHNICITY_VARIATION
+{
+	enabled true
+	default low
+
+	configuration off
+	{
+		textures		no_variation
+		text			UI_ETHNICITY_VARIATION_OFF
+	}
+
+	configuration low
+	{
+		textures		1
+		text			UI_ETHNICITY_VARIATION_LOW
+	}
+
+	configuration medium
+	{
+		textures		3
+		text			UI_ETHNICITY_VARIATION_MEDIUM
+	}
+
+	configuration high
+	{
+		textures		5
+		text			UI_ETHNICITY_VARIATION_HIGH
+	}
+
+	configuration very_high
+	{
+		textures		10
+		text			UI_ETHNICITY_VARIATION_VERY_HIGH
+	}
+
+	configuration extreme
+	{
+		textures		unlimited
+		text			UI_ETHNICITY_VARIATION_EXTREME
+	}
+}
+```
+
+With `enabled false` every player gets the default; `enabled true` lets players choose.
 
 ### the HD campaign map (AERIAL_MAP_DETAILS)
 

@@ -83,6 +83,26 @@ export default defineConfig({
               slug: "modders/custom_battle_categories",
             },
             {
+              label: "Ethnicities (descr_ethnicities_ex)",
+              slug: "modders/descr_ethnicities_ex",
+            },
+            {
+              label: "Colours (descr_colours_ex)",
+              slug: "modders/descr_colours_ex",
+            },
+            {
+              label: "Custom unit voice and ambient sounds",
+              slug: "modders/custom_unit_sounds",
+            },
+            {
+              label: "REX unit models in M2EX",
+              slug: "modders/rex_models_to_m2ex",
+            },
+            {
+              label: "PBR maps for models",
+              slug: "modders/pbr_textures",
+            },
+            {
               label: "Campaign",
               items: [
                 {
