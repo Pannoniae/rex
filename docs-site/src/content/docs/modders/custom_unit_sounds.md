@@ -44,4 +44,5 @@ A new ambient sound works the same way: an `anim <name>` block in the ambient an
 - Names are not case sensitive. The log lists every new name once (`sound files: new unit voice 'battle_cry'`), so a misspelt one shows up there.
 - A new name only exists once a sound file defines it. Until then the event stays silent, and the log says so once per name: `Animation unit voice event 'battle_cry' has no sound; it stays silent.`
 - A voice still has to match the unit's culture and voice class (and its `unit` or `engine` lines, if any), like any other `vocal`.
+- A soldier wearing a `female` model plays the `Female_1` class's vocals, and the unit's own voice class where that has none. See [Battle and campaign models](../descr_model_battle/#voices-in-battle).
 - New names need the text sound files (`descr_sounds*.txt`). A packed `events.dat` stores voices by number, so it can't hold them.

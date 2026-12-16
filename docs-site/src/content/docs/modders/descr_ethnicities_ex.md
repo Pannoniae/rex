@@ -329,7 +329,7 @@ ethnic_combination  veteran_1
 
 | Line | What it does | Default |
 |---|---|---|
-| `male` / `female` | The soldiers are men or women: which of the skin's genders and which hair styles (`hair_styles` or `female_hair`) they use. | `male` |
+| `male` / `female` | The soldiers are men or women: which of the skin's genders and which hair styles (`hair_styles` or `female_hair`) they use. In battle it also picks their [voices](../descr_model_battle/#voices-in-battle). | `male` |
 | `aged <0 - 1>` | The share of soldiers that use the old face and body textures (`old_folder`): `0.25` is one in four. | `0` |
 | `ethnic_combination <name>` | The [predefined combination](#predefined_combinations) its soldiers wear when there is no variation. An unknown name is an error. | a look picked at random |
 

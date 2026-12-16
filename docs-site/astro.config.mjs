@@ -103,6 +103,14 @@ export default defineConfig({
               slug: "modders/pbr_textures",
             },
             {
+              label: "Battle and campaign models",
+              slug: "modders/descr_model_battle",
+            },
+            {
+              label: "Small mods (packs and items)",
+              slug: "modders/small_mods",
+            },
+            {
               label: "Campaign",
               items: [
                 {
