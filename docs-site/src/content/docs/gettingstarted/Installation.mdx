@@ -53,11 +53,11 @@ The following steps depend on your Operating System:
   <TabItem label="Linux & Steam Deck">
 
     1. Make sure to download the Steam **Windows** version. 
-         - You can force this by going to Rome/Medieval 2's properties in your Steam library, selecting **force the use of a specific compatibility tool** -> **Proton 10.4** (needs to be a fairly new Proton version). If you have the Feral Linux port of Medieval 2 already installed, this will force a reinstall!
+         - You can force this by going to Rome/Medieval 2's properties in your Steam library, opening **Compatibility** -> **Select compatibility tool** -> **Proton 10.4** (needs to be a fairly new Proton version). If you have the Feral Linux port of Medieval 2 already installed, this will force a reinstall!
     2. Run the game once to make sure Proton works correctly.
     3. Extract all files to the root directory for the game (**not** the `/mods` subfolder).
     4. Replace any existing files when prompted.
-    5. Add REX / M2EX as Non-Steam Games in Steam. Tell them to use Proton too (version 10 or later) with **properties** -> **force the use of a specific compatibility tool**.
+    5. Add REX / M2EX as Non-Steam Games in Steam. Tell them to use Proton too (version 10 or later) with **Properties** -> **Compatibility** -> **Select compatibility tool**.
     6. Launch REX / M2EX from your Steam library - it will crash but that's supposed to happen! (Steam will generate a new wineprefix, which you'll need for the next step).
     7. Launch ProtonTricks and select the REX / M2EX prefix. Choose the default prefix, then select **Install a Windows DLL or component**. Scroll down to `vcrun2022` and select its checkbox.
 
@@ -75,7 +75,7 @@ The following steps depend on your Operating System:
 
     <Aside type="note" title="Steam Deck">
 
-    All the steps are the same as above for Linux. The Steam Deck can run ProtonTricks in desktop mode to install `vcrun2022`. If you are not familiar with installing ProtonTricks for `vcrun2022` on SteamDeck check this guidehttps://pimylifeup.com/steam-deck-protontricks/.
+    All the steps are the same as above for Linux. The Steam Deck can run ProtonTricks in desktop mode to install `vcrun2022`. If you are not familiar with installing ProtonTricks for `vcrun2022` on SteamDeck, check [this guide](https://pimylifeup.com/steam-deck-protontricks/).
 
     If you wonder how to apply a community-made control scheme for REX/M2EX - this is most efficiently done by just using an existing RTW or M2TW one.
 
@@ -105,3 +105,5 @@ If you'd ever like to remove REX/M2EX:
 3. Select **Verify integrity of game files**
 
 This will re-download and revert any files that REX/M2EX changed back to the original versions.
+
+Steam's check usually leaves files that were added to the folder, such as `REX.exe` or `M2EX.exe`, so delete those yourself. See [what the check resets and what it leaves behind](https://steamvaults.org/blog/steam-verify-game-files-before-reinstall#mods-settings-saves).
