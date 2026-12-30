@@ -19,6 +19,20 @@ In the syntax, `<value>` is required and `[value]` is optional. Use the dropdown
 
 <div data-games="rex m2ex">
 
+### add_religion
+
+**REX/M2EX** · campaign
+
+```
+add_religion <religion> <region> <amount>
+```
+
+Adds to a religion's share of the region's population. The amount is in percent, so `10` adds 10%.
+
+</div>
+
+<div data-games="rex m2ex">
+
 ### add_soldiers
 
 **REX/M2EX** · campaign
@@ -45,17 +59,31 @@ Multiplies a faction's treasury, so `1.05` gives 105% of the current amount. Wit
 
 </div>
 
-<div data-games="rex">
+<div data-games="rex m2ex">
 
-### ally_desire
+### attach_character
 
-**REX** · campaign
+**REX/M2EX** · campaign
 
 ```
-ally_desire <faction> <target faction>
+attach_character <faction> <child> <father | detach>
 ```
 
-Shows the seven terms of the betrayal score for the alliance between two factions: land desire, strength, common enemy, human difficulty, core attitude, current wars and turns at peace.
+Makes a character the adopted child of another one in the same faction's family tree. `detach` instead of a father takes the character out of its family again.
+
+</div>
+
+<div data-games="rex m2ex">
+
+### change_bodyguard
+
+**REX/M2EX** · campaign
+
+```
+change_bodyguard <character | this> <unit type> [exp/armour/weapon]
+```
+
+Replaces a general's bodyguard with a new unit of that type. Without the last argument the new unit keeps the old one's experience and upgrades.
 
 </div>
 
@@ -84,6 +112,34 @@ create_assassin <settlement>
 ```
 
 Spawns an assassin at the settlement, owned by the settlement's faction.
+
+</div>
+
+<div data-games="rex m2ex">
+
+### create_character
+
+**REX/M2EX** · campaign
+
+```
+create_character <faction> <type> <full name> [bodyguard unit] <age> <x>,<y> [portrait id]
+```
+
+Creates a character at strat map tile (x, y). Only a `general` or `named character` can have a bodyguard unit, which must be marked as a general's unit in `export_descr_unit.txt`. If the tile is taken, the nearest free one in the region is used.
+
+</div>
+
+<div data-games="rex m2ex">
+
+### create_child
+
+**REX/M2EX** · campaign
+
+```
+create_child <faction> <father>
+```
+
+Gives a living, married man of the family a newborn child with a random name.
 
 </div>
 
@@ -233,6 +289,20 @@ Removes the fort selected in the UI. It fails if no fort is selected or the fort
 
 <div data-games="rex m2ex">
 
+### destroy_unit
+
+**REX/M2EX** · campaign
+
+```
+destroy_unit <settlement | character | local | local_settlement | local_character | all>, <unit type>, [how many], [order]
+```
+
+Destroys units of that type. The order decides which go first: `exp`, `weapons_armour`, `soldier_count` or `random`.
+
+</div>
+
+<div data-games="rex m2ex">
+
 ### display_message
 
 **REX/M2EX** · campaign
@@ -270,6 +340,20 @@ dump_region_names
 ```
 
 Writes the current region and settlement names, including in-game renames, to `<mod>/data/text/<language>/<campaign>_regions_and_settlement_names.dump.txt`. The file is ready to drop back into the mod.
+
+</div>
+
+<div data-games="rex m2ex">
+
+### force_marry
+
+**REX/M2EX** · campaign
+
+```
+force_marry <faction> [<family member> [<spouse>]]
+```
+
+Marries a family member. Without a spouse the game picks one at random.
 
 </div>
 
@@ -382,6 +466,20 @@ Kills the army led by the character. If the character has no army, only the char
 
 <div data-games="rex m2ex">
 
+### map_mode
+
+**REX/M2EX** · campaign
+
+```
+map_mode <terrain | political | diplomatic | religion | economy | public_order | population | growth | next | prev>
+```
+
+Switches the map mode of the HD campaign map. It needs the HD map's `terrain procedural` setting, see [the HD campaign map](../../modders/descr_toggles_ex/#the-hd-campaign-map-aerial_map_details).
+
+</div>
+
+<div data-games="rex m2ex">
+
 ### process_nq
 
 **REX/M2EX** · campaign
@@ -421,6 +519,20 @@ remove_resource <x> <y>
 ```
 
 Removes the trade resource at strat map tile (x, y).
+
+</div>
+
+<div data-games="rex m2ex">
+
+### rename_character
+
+**REX/M2EX** · campaign
+
+```
+rename_character <faction> <old name> <new name>
+```
+
+Renames a character of the faction.
 
 </div>
 
@@ -525,6 +637,20 @@ set_population <settlement> <amount>
 ```
 
 Sets the population of the settlement.
+
+</div>
+
+<div data-games="rex">
+
+### settlement_order_level
+
+**REX** · campaign
+
+```
+settlement_order_level <settlement> [factor]
+```
+
+Shows the settlement's public order in percent, or what one factor adds to it, such as `garrison`, `law`, `influence`, `tax_bonus`, `squalour` or `turmoil`.
 
 </div>
 
@@ -642,11 +768,11 @@ Toggles the original game's lens flare.
 
 </div>
 
-<div data-games="rex m2ex">
+<div data-games="rex">
 
 ### set_time
 
-**REX/M2EX** · battle, battle editor
+**REX** · battle, battle editor
 
 ```
 set_time <hour | HH:MM>
@@ -656,11 +782,11 @@ Jumps to a time of day, such as `18.5` or `18:30`.
 
 </div>
 
-<div data-games="rex m2ex">
+<div data-games="rex">
 
 ### set_weather
 
-**REX/M2EX** · battle, battle editor
+**REX** · battle, battle editor
 
 ```
 set_weather <weather | random> [seconds]
@@ -786,6 +912,34 @@ Makes the named general vulnerable in battle again.
 
 ## Campaign and Battle Commands
 
+<div data-games="rex">
+
+### deselect_current_selection
+
+**REX** · campaign, battle
+
+```
+deselect_current_selection
+```
+
+Clears the current selection.
+
+</div>
+
+<div data-games="rex">
+
+### deselect_unit
+
+**REX** · campaign, battle
+
+```
+deselect_unit [1,2,3]
+```
+
+Deselects unit cards by their place in the row, counted from 1.
+
+</div>
+
 <div data-games="rex m2ex">
 
 ### hide_ui
@@ -797,6 +951,20 @@ hide_ui
 ```
 
 Hides the UI, like the `hide_ui` script command.
+
+</div>
+
+<div data-games="rex">
+
+### select_unit
+
+**REX** · campaign, battle
+
+```
+select_unit [1,2,3] [add]
+```
+
+Selects unit cards by their place in the row, counted from 1. `add` keeps what is already selected.
 
 </div>
 
@@ -858,7 +1026,7 @@ Shows how much video memory each part of the game uses, plus the total for the p
 
 ## Scripting and Debugging
 
-These commands work everywhere, including the editors.
+Unless a command says otherwise, these work everywhere, including the editors.
 
 <div data-games="rex m2ex">
 
@@ -970,5 +1138,33 @@ snd_debug
 ```
 
 Toggles a live sound diagnostics window.
+
+</div>
+
+<div data-games="rex m2ex">
+
+### check_zoc_mask
+
+**REX/M2EX** · campaign
+
+```
+check_zoc_mask
+```
+
+Lists zone of control tiles that the pathfinder missed. There should be none.
+
+</div>
+
+<div data-games="rex m2ex">
+
+### perf_log
+
+**REX/M2EX** · campaign
+
+```
+perf_log <seconds | off>
+```
+
+Writes the time each part of the game takes per frame to the log every so many seconds.
 
 </div>

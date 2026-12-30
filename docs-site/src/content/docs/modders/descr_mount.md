@@ -166,7 +166,7 @@ water_trail_effect  &lt;effect name&gt;
 
 ## water trails
 
-With the modern battle water (`water_ex true`), `water_trail_effect` also picks the mount's ripples and foam trail in `descr_water_effects_ex.txt`. If that file has an `effect_set` with the same name, the mount uses it while wading and swimming. Otherwise it uses the shared `horse_water_trail` and `horse_swim_trail` sets.
+With the modern battle water, `water_trail_effect` also picks the mount's ripples and foam trail in `descr_water_effects_ex.txt`. If that file has an `effect_set` with the same name, the mount uses it while wading and swimming. Otherwise it uses the shared `horse_water_trail` and `horse_swim_trail` sets.
 
 ```
 water_trail_effect  elephant_water_trail

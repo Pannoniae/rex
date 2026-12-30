@@ -17,23 +17,42 @@ It is configured in `data/descr_water_ex.txt`. How the water reacts to soldiers,
 
 ## turning it on
 
-The modern water is switched on in `data/descr_ex.txt`:
+Players choose the water with **Battle Water** in **Extended Options**. The choices come from the `BATTLE_WATER` section of [descr_toggles_ex.txt](../descr_toggles_ex/):
 
 ```
-; Battle water: false = classic water, true = modern water configured in descr_water_ex.txt
-water_ex true
+section BATTLE_WATER
+{
+	enabled true
+	default enhanced
+
+	configuration classic
+	{
+		water			none
+		text			UI_TOGGLE_CLASSIC
+	}
+
+	configuration enhanced
+	{
+		water			descr_water_ex.txt
+		effects			descr_water_effects_ex.txt
+		text			UI_TOGGLE_ENHANCED
+	}
+}
 ```
 
-- `true` = the modern water, `false` = the original water.
-- The shipped files have it on.
-- `descr_ex.txt` is read when the game starts, so restart the game after changing it.
-- `descr_water_ex.txt` is optional. Without it, the modern water uses the built-in defaults listed below.
+- `water` names the water file. `none` is the original water, and a missing file falls back to it.
+- The shipped files use `enhanced` by default.
+- To give all your players the same water, set `default` to your choice and `enabled` to `false`.
+- A mod's own `descr_caps_ex.txt` must set `enable_file_toggles true`. Without it the game uses `classic`.
+- A change applies at once, but the water never changes during a battle.
+
+The old `water_ex` line in `descr_ex.txt` no longer does anything. The game ignores it and says so in the log.
 
 For the best look, keep the **Reflections** video option on. Without it, the water only reflects the sky colours.
 
 ### multiplayer
 
-`descr_water_ex.txt` and `descr_underwater.txt` are part of the multiplayer game data check while the modern water is on. All players need identical files and the same `water_ex` setting to join a game. The files aren't reloaded during a multiplayer battle.
+`descr_water_ex.txt` and `descr_underwater.txt` are part of the multiplayer game data check while the modern water is on. All players need identical files and the same Battle Water choice to join a game. The files aren't reloaded during a multiplayer battle.
 
 ## reloading without restart
 
