@@ -1,84 +1,118 @@
 ---
 title: HD terrain
-description: REX high-detail battle terrain settings and per-texture tiling.
+description: High-detail battle terrain in REX and M2EX, its settings in descr_toggles_ex.txt and per-texture lines.
 ---
 
-REX can draw battles with high-detail ground textures. They're configured in `descr_ex.txt`, and each texture can set its own tiling. This is REX only.
+**REX and M2EX.** Battles can use a second, high-detail set of ground textures next to the original one. REX ships such a set and uses it by default. M2EX can draw one too, but ships only the original terrain, so a mod has to bring its own textures.
+
+Players switch with **Battle Terrain** in **Extended Options**. A change applies from the next battle.
 
 ## how it works
 
-With `hd_terrain true`, the battle ground uses `data/descr_geography_ex.txt` instead of `descr_geography.txt`. It's cached as `descr_geography_ex.db`, and a shipped `.db` alone also works. Its textures live in `data/terrain/battlefield_ex/`. Grass then comes from `descr_ground_cover_ex.txt`, or `descr_ground_cover.txt` when that's missing.
+Each choice is a `configuration` in the `BATTLE_TERRAIN` section of [descr_toggles_ex.txt](../descr_toggles_ex/). It names a geography file, and holds the settings for drawing its textures:
 
-When `descr_geography_ex` is missing, the game falls back to the classic terrain and writes a warning to the log.
+```
+section BATTLE_TERRAIN
+{
+	enabled true
+	default enhanced
 
-Classic `descr_geography` textures always keep the classic tiling, repeat and blend. All the settings below only affect `descr_geography_ex` ground.
+	configuration classic
+	{
+		geography		descr_geography.txt
+		text			UI_TOGGLE_CLASSIC
+	}
 
-## descr_ex.txt settings
+	configuration enhanced
+	{
+		geography		descr_geography_ex.txt
+		size			8
+		macro_size		128
+		macro_strength	0.4
+		macro_strength_far	0.5
+		variation_size	256
+		variation_brightness	0.15
+		variation_size_far	1024
+		variation_brightness_far	0.2
+		variation_hue	0.5
+		anti_tiling		true
+		smooth_blend	10
+		normal_strength	0.5
+		text			UI_TOGGLE_ENHANCED
+	}
+}
+```
+
+This is the section REX ships. In M2EX the classic file is `descr_geography_new.txt`, and the shipped `enhanced` block is commented out.
+
+- The game keeps a cache next to the geography file, with the same name and `.db`.
+- If the geography file is missing or broken, the game uses the classic terrain and writes a warning to the log.
+- A setting you leave out uses its default. It isn't taken from the default configuration.
+- The log lists the settings in use each time a battle's terrain loads.
+- REX's textures are in `data/terrain/battlefield_ex/`. Battle grass has its own section, `BATTLE_GROUND_COVER`.
+
+:::caution
+The old `hd_terrain` lines in `descr_ex.txt` (`hd_terrain_tiling`, `hd_terrain_anti_tiling` and so on) no longer do anything. Move their values into the configuration.
+:::
+
+## settings
+
+### both games
 
 | Setting | Values | Default | What it does |
 |---|---|---|---|
-| `hd_terrain` | `true`, `false` | `true` | `true` = use `descr_geography_ex`. `false` = always the classic terrain. |
-| `hd_terrain_tiling` | 1-5 | 1 | How
-| `hd_terrain_anti_tiling` | `true`, `false` | `true` | Breaks up the visible repeat of the textures when zoomed out. Each patch of ground uses its own random offset, blended softly where patches meet. |
-| `hd_terrain_smooth_blend` | 0-128 | 32 | Width in metres over which neighbouring ground types fade into each other, with noisy, meandering edges. 0 = off (the blocky 8 m grid blend). |
-| `hd_terrain_normal_strength` | 0.0-1.0 | 1.0 | How much of a texture's normal map (its `pbrn` texture) is applied. 0.0 = flat ground (the pbr mask still applies). |
-| `hd_terrain_far_tiling` | 0-5 | 1 | The `hd_terrain_tiling` level used for distant ground. 0 = off. |
-| `hd_terrain_far_tiling_range` | start end | 150 600 | Distance in metres from the camera where the fade to `hd_terrain_far_tiling` starts and ends. |
+| `anti_tiling` | `true`, `false` | `false` | Hides the visible repeat of the textures when zoomed out. Each patch of ground uses its own random offset (in REX also its own rotation), blended softly where patches meet. |
+| `smooth_blend` | 0-128 | 0 | Width in metres over which neighbouring ground types fade into each other. 0 is the original blocky 8 m blend. |
+| `normal_strength` | 0.0-1.0 | 1.0 | How much of a texture's normal map (its `pbrn` texture) is used. 0.0 is flat ground. |
 
-The shipped values:
+### REX only
 
-```
-hd_terrain true
-hd_terrain_tiling 4
-hd_terrain_anti_tiling true
-hd_terrain_smooth_blend 16
-hd_terrain_normal_strength 0.5
-hd_terrain_far_tiling 1
-hd_terrain_far_tiling_range 150 600
-```
+| Setting | Values | Default | What it does |
+|---|---|---|---|
+| `size` | 0.25-256 | 16 | Metres of ground one repeat of a texture covers. 16 is the original size. |
+| `macro_size` | 1-4096 | 128 | Metres one repeat of the macro layer covers. This is the same texture again, much larger, laid over the ground as soft light and dark patches. |
+| `macro_strength` | 0.0-2.0 | 0 | How strong those patches are. |
+| `macro_strength_far` | 0.0-2.0 | as `macro_strength` | The same for the scenery outside the battle. |
+| `variation_size` | 8-4096 | 256 | Size in metres of the largest drier and greener patches. |
+| `variation_brightness` | 0.0-0.5 | 0 | How much those patches brighten or darken the ground. |
+| `variation_hue` | 0.0-1.0 | 0 | How much they shift the colour. |
+| `variation_size_far` | 8-16384 | as `variation_size` | The patch size for the scenery outside the battle. |
+| `variation_brightness_far` | 0.0-0.5 | as `variation_brightness` | The patch brightness for the scenery outside the battle. |
 
-### far tiling
+All of these except `size` only work with a geography file other than `descr_geography.txt`. The macro layer and `anti_tiling` need the **High** terrain detail. On **Medium**, the high-detail set shows its textures and variation only.
 
-Fine tiling looks great up close, but far away the repeat gets smaller than a pixel and the ground turns into a flat smear. So the ground fades to the coarser `hd_terrain_far_tiling` level with distance, between the two distances of `hd_terrain_far_tiling_range`.
+### M2EX only
 
-It only has an effect when it's below `hd_terrain_tiling`. With `hd_terrain_tiling 4` and `hd_terrain_far_tiling 1`, ground closer than 150 m uses level 4, ground beyond 600 m uses level 1, and it fades in between.
+| Setting | Values | Default | What it does |
+|---|---|---|---|
+| `tiling` | 1-5 | 1 | How often a texture repeats. 1 is the original, and each step doubles it along both axes. |
+| `far_tiling` | 0-5 | 0 (off) | The tiling level distant ground fades to, so fine textures don't turn into a flat smear. Only works below `tiling`. |
+| `far_tiling_range` | start end | 150 600 | Distance in metres from the camera where that fade starts and ends. |
+| `macro_colour` | 0.0-1.0 | 0 | How much of the original terrain's large-scale colour variation is laid over each texture. Needs a geography file other than `descr_geography_new.txt`. |
+| `brightness_noise` | 0.0-0.5 | 0 | How much the ground's brightness varies in large, soft patches. |
 
-## per-texture tiling
+## per-texture lines
 
-Each ground texture can override `hd_terrain_tiling` with a `.txt` file of the same name next to it:
+A texture can have its own values in a `.txt` file of the same name next to it:
 
 ```
 data/terrain/battlefield_ex/alpine/summer/oz_grass.tga.dds
 data/terrain/battlefield_ex/alpine/summer/oz_grass.txt
 ```
 
-The file holds one setting:
+| Line | Game | What it does |
+|---|---|---|
+| `size 6` | REX | Overrides `size` for this texture. |
+| `macro_size 64` | REX | Overrides `macro_size`. |
+| `macro_strength 0.2` | REX | Overrides `macro_strength`, everywhere on the map. |
+| `rotation 15` | REX | Limits the random rotation of `anti_tiling` to 15 degrees either way. 0 is none. Use it for textures with a direction, such as sand ripples. |
+| `tiling 3.0` | M2EX | Overrides `tiling` for this texture, from 0.0 to 64.0. It counts repeats along each axis: 1.0 is the original, 2.0 is level 2, 4.0 level 3, 8.0 level 4 and 16.0 level 5. |
 
-```
-tiling 3.0
-```
+- The files are read again at every battle load, so restarting the battle applies your edits.
+- A `colour R, G, B` line, as in the original battlefield folders, is ignored.
+- REX rotates textures, so their normal maps must have green pointing down ("DirectX" style).
 
-`tiling` (0.0-64.0) is how often the texture repeats along each axis:
-
-| `tiling` | Same as |
-|---|---|
-| 0.5 | twice as big as classic |
-| 1.0 | classic (once per 16 m), `hd_terrain_tiling 1` |
-| 2.0 | `hd_terrain_tiling 2` |
-| 4.0 | `hd_terrain_tiling 3` |
-| 8.0 | `hd_terrain_tiling 4` |
-| 16.0 | `hd_terrain_tiling 5` |
-| 0, or no line | use `hd_terrain_tiling` |
-
-Values in between work too, so `3.0` sits between levels 2 and 3.
-
-- REX ships a template `.txt` next to every `battlefield_ex` texture, with the line commented out (`;tiling 1.0`). Remove the `;` and set a value to use it.
-- A `colour R, G, B` line, as in the classic battlefield folders, is ignored.
-- The files are re-read on every battle load, so restarting the battle applies your edits.
-
-### what it's good for
-
-Some textures look best large, like rock faces, sand dunes or big patches of mud, while others need fine detail, like grass or gravel. With per-texture tiling, a single `hd_terrain_tiling` no longer has to suit all of them.
+This helps because some textures look best large, like rock faces, while others need fine detail, like grass or gravel.
 
 ## distant ground
 

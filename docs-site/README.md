@@ -34,4 +34,17 @@ This runs Astro's diagnostics, creates a production build, and checks that gener
 
 The production target is GitHub Pages at `https://pannoniae.github.io/rex/`. `astro.config.mjs` detects GitHub Actions and applies the production origin and `/rex` base path automatically. Cloudflare Pages can therefore create root-hosted preview deployments from the same source.
 
-Review and complete `ASSET-LICENSING.md` before making the site public.
+## Writing a page
+
+The site covers both games, so each subject has one page, not one per game.
+
+- Start with who the page is for: **REX and M2EX.**, **REX only.** or **M2EX only.**
+- Describe what is shared first. Mark single lines or tables that are for one game.
+- When there are several differences, put them in one table at the end, called "Differences between the games".
+- For settings, use a table: setting, values, default, what it does. When the shipped file and the built-in default differ, show both.
+- Give an example a modder can copy.
+- Write in plain, short sentences. Say what a setting does for the player, not how the code does it.
+- Don't quote engine code or link to the private repository. The site is public.
+- Credit the people whose work or guide a page is based on. Ask before you use someone's own tutorial.
+
+Pages in `src/content/docs/modders/` also need a line in the `sidebar` of `astro.config.mjs`. Game Mechanics and the script reference are listed automatically.

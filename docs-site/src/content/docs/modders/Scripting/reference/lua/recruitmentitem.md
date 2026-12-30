@@ -1,0 +1,16 @@
+---
+title: "RecruitmentItem"
+description: "One entry on a settlement's recruitment queue, handed to the removeFromUnitQueue hook while it is being removed."
+slug: modders/scripting/reference/lua/recruitmentitem
+titleCaseHeadings: false
+---
+
+One entry on a settlement's recruitment queue, handed to the removeFromUnitQueue hook while it is being removed. Gone afterwards.
+
+## Fields
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `generation` | `int`<br />read-only | The slot's reuse counter; 0 for the id-addressed types. Together with index it is the reference's whole identity, and it is what makes a stale reference detectable after the slot is handed to a different object. |
+| `index` | `int`<br />read-only | The object's slot in its verification table. For the id-addressed types (Faction, Region) this is the id itself. |
+| `valid` | `bool`<br />read-only | True while the object this reference names is still alive. Every other member of a dead reference reads nil; reading one is never an error. |

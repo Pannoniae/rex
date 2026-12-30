@@ -79,6 +79,18 @@ export default defineConfig({
               slug: "modders/descr_toggles_ex",
             },
             {
+              label: "Rules and formats (descr_caps_ex)",
+              slug: "modders/descr_caps_ex",
+            },
+            {
+              label: "Battle settings (descr_ex)",
+              slug: "modders/battle_settings",
+            },
+            {
+              label: "Interface and sound settings (descr_ex)",
+              slug: "modders/interface_settings",
+            },
+            {
               label: "Custom Battle Categories",
               slug: "modders/custom_battle_categories",
             },
@@ -111,6 +123,15 @@ export default defineConfig({
               slug: "modders/small_mods",
             },
             {
+              label: "Pip backgrounds",
+              slug: "modders/pip_backgrounds",
+            },
+            {
+              label: "Building Explorer",
+              slug: "modders/building_explorer",
+            },
+            { label: "Pack file formats", slug: "modders/pack_formats" },
+            {
               label: "Campaign",
               items: [
                 {
@@ -120,6 +141,18 @@ export default defineConfig({
                 {
                   label: "descr_strat.txt",
                   slug: "modders/campaign/descr_strat",
+                },
+                {
+                  label: "Campaign rules (descr_ex.txt)",
+                  slug: "modders/campaign/campaign_rules",
+                },
+                {
+                  label: "Frozen sea (map_frozen.tga)",
+                  slug: "modders/campaign/frozen_sea",
+                },
+                {
+                  label: "Religion affinity (M2EX)",
+                  slug: "modders/campaign/religion_affinity",
                 },
                 {
                   label: "Senates (descr_senate_ex.txt)",
@@ -133,6 +166,15 @@ export default defineConfig({
                 {
                   label: "Local and target",
                   slug: "modders/scripting/local_and_target",
+                },
+                { label: "Script plugins", slug: "modders/scripting/plugins" },
+                {
+                  label: "Interface shaders",
+                  slug: "modders/scripting/shaders",
+                },
+                {
+                  label: "Script reference",
+                  slug: "modders/scripting/reference",
                 },
               ],
             },
