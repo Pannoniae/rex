@@ -35,6 +35,33 @@ The shipped files also have a `unit_flash_intensity` line. The game doesn't read
 | `show_general_card_always` | `true`, `false` | `false` | `true` | Always shows the general's portrait, or the captain's unit card. |
 | `show_unit_card_size` | 0.5-2.0 | 0.9 | 0.9 | Size of the cards. |
 
+## Missile range
+
+Unit descriptions can show the range of missile units as a number. Players choose the unit of length under **Missile Range** in the in-game **Extended Settings**. Each `unit_range` line adds one choice, in the order of the file:
+
+```
+unit_range <name> <per metre> <decimals> <unit> <menu text>
+```
+
+| Value | What it is |
+|---|---|
+| name | One word. The player's choice is saved by it. |
+| per metre | How many of the unit make up one metre, 0-100000, with a decimal point and not a comma. 0 shows the original "Long range missiles" texts instead of a number. |
+| decimals | Digits after the decimal point, 0-3. |
+| unit | Shown after the number: a key in `shared.txt`, or the word itself. |
+| menu text | Shown in the dropdown: a key in `menu_english.txt`, or the word itself. |
+
+Every line needs all five values. A line with a mistake is skipped, with a note in the log. `unit_range_default` names the unit used until a player picks another. Without it, that's the first line's.
+
+The shipped files have `classic`, `metres` (the default) and `yards`. A mod whose own file has no `unit_range` line also gets those three.
+
+```
+unit_range classic 0 0 - UI_TOGGLE_CLASSIC
+unit_range metres 1.0 0 UA_RANGE_UNIT_METRES UI_UNIT_RANGE_METRES
+unit_range yards 1.09361 0 UA_RANGE_UNIT_YARDS UI_UNIT_RANGE_YARDS
+unit_range_default metres
+```
+
 ## Controls
 
 | Setting | Values | Shipped | Left out | What it does |
