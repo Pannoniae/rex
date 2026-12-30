@@ -15,9 +15,9 @@ The toggles only take effect when `descr_caps_ex.txt` sets:
 enable_file_toggles  true
 ```
 
-Without it (the default, so a mod without its own `descr_caps_ex.txt` keeps its own files), every section uses its `classic` configuration. Interface starts on `classic` and still offers `rescaled`, but not `hd`. Army Size uses `20`. Missile Range works either way. The other rows still show, greyed out, with a tooltip saying the mod hasn't enabled file toggles.
+Without it (the default, so a mod without its own `descr_caps_ex.txt` keeps its own files), every section uses its `classic` configuration. Interface starts on `classic` and still offers `rescaled`, but not `hd`. Army Size uses `20`. The other rows still show, greyed out, with a tooltip saying the mod hasn't enabled file toggles.
 
-Every file-based section must have a configuration named `classic`, normally the built-in files. A section without one is ignored. `ETHNICITY_VARIATION` and `UNIT_RANGE` are the exceptions.
+Every file-based section must have a configuration named `classic`, normally the built-in files. A section without one is ignored. `ETHNICITY_VARIATION` is the exception.
 
 ## format
 
@@ -46,7 +46,7 @@ section <SECTION_NAME>
 | `display dropdown` / `trackbar` | Optional, `dropdown` when left out. `trackbar` shows a slider instead, with one step per configuration in the file's order, and the configuration it's on: in its label on the main menu ("Soldier Variety: Medium"), above the slider in the in-game menus. In M2EX the main-menu slider takes effect with **Apply**, like the other options there. |
 | `configuration <name>` | A unique name (not case sensitive). The player's choice is saved by this name, so renaming a configuration resets players to the default. |
 | `<role> <filename>` | One line per data file the configuration replaces. Which roles exist depends on the section, see [sections](#sections). The `AERIAL_MAP` `radar` role takes a second file name for winter. |
-| `<setting> <value>` | A setting of the configuration, for sections that have them (`BATTLE_TERRAIN`, `UNIT_RANGE`). A setting it leaves out takes its classic value; settings are not taken from the default configuration. |
+| `<setting> <value>` | A setting of the configuration, for sections that have them (`BATTLE_TERRAIN`). A setting it leaves out takes its classic value; settings are not taken from the default configuration. |
 | `text <KEY>` | The `menu_english.txt` key shown in the dropdown. The configuration's name is shown when it's missing. |
 
 File paths are relative to the `data` folder, and a mod's `data` folder is checked first. Lines starting with `;` are comments.
@@ -112,7 +112,6 @@ Each row's places are fixed by the game, not by this file, because whether a cho
 | `ETHNICITY_VARIATION` | yes | yes | yes | yes |
 | `BATTLE_WATER` | yes | yes | no | no |
 | `UI` | yes | yes | yes | yes |
-| `UNIT_RANGE` | no | yes | yes | yes |
 | `ARMY_SIZE` | yes | no | no | no |
 | `CAMPAIGN_SEA` | yes | yes | no | yes |
 | `CAMPAIGN_LAND_BRIDGES` | no | yes | no | yes |
@@ -121,7 +120,7 @@ Each row's places are fixed by the game, not by this file, because whether a cho
 - In a multiplayer game only the rows marked **Multiplayer** show. Multiplayer games pick their army size on the host page instead.
 - Rows that don't show leave no gap: the rows below move up. A section with `visible false` never shows a row.
 - A row the mod has locked (`enabled false`, or `enable_file_toggles` off) shows its value greyed out, with a tooltip saying why.
-- When every row of a menu is locked, the **Extended Settings** button that opens it is greyed out too, with a tooltip saying the mod hasn't enabled any extended options.
+- When every row on the main menu page is locked, the **Extended Settings** button there is greyed out too, with a tooltip saying the mod hasn't enabled any extended options. The in-game button always works, because its menu also has [Missile Range](../interface_settings/#missile-range).
 
 ## sections
 
@@ -137,7 +136,6 @@ Each row's places are fixed by the game, not by this file, because whether a cho
 | `ARMY_SIZE` | Army size: `20` (20 everywhere), `20_40` (20 on the campaign, up to 40 in a large battle) or `40` (40 everywhere). | none, see [options](#options-ui-and-army_size) | |
 | `CAMPAIGN_SEA` | The campaign map's sea: `classic` or `pbr` (detailed waves that reflect the sky). `pbr` needs `pbr_waves_normal.tga.dds` and `pbr_sky_probe.tga.dds` in `data/terrain/aerial_map/sea/`; without them the classic sea is drawn. Without `enable_file_toggles` it's locked on `classic`. Purely visual. | none, see [options](#options-ui-and-army_size) | |
 | `CAMPAIGN_LAND_BRIDGES` | How the campaign map shows its land bridges: `classic` (green arrows), `off` or `enhanced` (a dotted line, piers and boats). `enhanced` is only offered when `descr_aerial_map_ex.txt` has a `landbridges` section. Without `enable_file_toggles`, or without this section, it's locked on `classic`. Purely visual, applies at once. | none, see [options](#options-ui-and-army_size) | [map_features.tga](../campaign/map_features/#how-they-look) |
-| `UNIT_RANGE` | How unit descriptions show the range of missile units. Works without `enable_file_toggles`. Only for looks. | none, only the settings `per_metre`, `decimals`, `unit`, see [missile range](#missile-range-unit_range) | |
 
 The comments at the top of the shipped `descr_toggles_ex.txt` describe every role and setting in detail.
 
@@ -200,29 +198,6 @@ section ETHNICITY_VARIATION
 ```
 
 With `enabled false` every player gets the default; `enabled true` lets players choose.
-
-### missile range (UNIT_RANGE)
-
-Each configuration of `UNIT_RANGE` is a unit of length. The shipped file has `classic`, `metres` (the default) and `yards`, and you can add as many of your own as you like. A mod whose own file has no `UNIT_RANGE` section still offers those three. To hide the choice, write a section with `visible false`.
-
-| Setting | Values | What it does |
-|---|---|---|
-| `per_metre` | 0.00001-100000 | How many of the unit make up one metre. Use a decimal point, not a comma. Without this line, the configuration shows the original "Long range missiles" texts. |
-| `decimals` | 0-3 | Digits after the decimal point. 0 when left out. |
-| `unit` | a word | The unit's name after the number: a key in `shared.txt`, or the name itself. The configuration's name when left out. |
-
-For example:
-
-```
-	configuration yards
-	{
-		per_metre		1.09361
-		unit			UA_RANGE_UNIT_YARDS
-		text			UI_UNIT_RANGE_YARDS
-	}
-```
-
-A changed choice shows the next time a unit description opens. An unknown `default` uses the first configuration.
 
 ### the HD campaign map (AERIAL_MAP_DETAILS)
 
